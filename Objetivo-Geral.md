@@ -1,0 +1,1 @@
+O Educa+ é uma aplicação de apoio ao professor do ensino médio, pensada para complementar o trabalho pedagógico com foco no acompanhamento da aprendizagem da turma.
