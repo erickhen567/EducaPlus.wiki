@@ -1,0 +1,1 @@
+A proposta do projeto não é substituir o planejamento docente nem fornecer conteúdo oficial, mas organizar conteúdos complementares, apoiar a avaliação formativa e gerar indicações sobre as principais dificuldades dos alunos, permitindo intervenções pedagógicas mais rápidas e personalizadas.
