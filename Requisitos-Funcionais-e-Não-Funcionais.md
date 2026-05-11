@@ -109,6 +109,152 @@ Critérios de aceite:
 Dependências/notas técnicas: Integração com mecanismo de recomendação.
 Rastreabilidade: RN-006, RN-012.
 
+HU11 – Responder atividade avaliativa
+Título: Responder atividade avaliativa
+Responsável: Grupo
+Descrição estendida: Como aluno, quero responder às atividades avaliativas disponibilizadas pelo professor, para que meu desempenho seja registrado e acompanhado ao longo do processo de aprendizagem.
+Critérios de aceite:
+
+Dado que o professor aplicou uma atividade à turma, quando o aluno acessar sua área, então o sistema deve exibir as atividades disponíveis para resposta.
+Dado que o aluno está respondendo uma atividade, quando selecionar uma alternativa em cada questão e confirmar o envio, então o sistema deve registrar as respostas e realizar a correção automática por gabarito.
+Dado que o aluno já enviou uma atividade avaliativa, quando tentar respondê-la novamente, então o sistema deve impedir nova submissão para a avaliação original, permitindo apenas atividades de reforço.
+Dado que a correção foi realizada, quando o processamento for concluído, então o sistema deve consolidar automaticamente o desempenho do aluno conforme RN-004.
+
+Dependências/notas técnicas: Depende do cadastro de contexto pedagógico (HU1) e da criação da atividade pelo professor (HU6). A correção deve ser automática com base no gabarito registrado na questão.
+Rastreabilidade: RN-003, RN-004, RN-009, RN-014.
+
+HU12 – Gerenciar banco de questões
+Título: Gerenciar banco de questões
+Responsável: Grupo
+Descrição estendida: Como professor, quero cadastrar, editar, visualizar e remover questões de múltipla escolha vinculadas a conteúdos e habilidades da BNCC, para manter uma biblioteca de questões reutilizáveis na criação de atividades avaliativas e de reforço.
+Critérios de aceite:
+
+Dado que o professor está autenticado, quando cadastrar uma nova questão, então o sistema deve exigir: enunciado, quatro alternativas, indicação do gabarito, vínculo com conteúdo e habilidade da BNCC.
+Dado que uma questão foi cadastrada, quando o professor criar uma atividade, então ele deve poder selecionar questões da biblioteca para compor a atividade.
+Dado que o professor deseje editar uma questão, quando realizar a alteração, então o sistema deve atualizar o registro e manter rastreabilidade da modificação.
+Dado que uma questão esteja vinculada a uma atividade já aplicada, quando o professor tentar removê-la, então o sistema deve impedir a exclusão e informar o vínculo existente.
+
+Dependências/notas técnicas: Depende do cadastro de contexto pedagógico (HU1). As questões devem obrigatoriamente estar vinculadas a um conteúdo e a uma habilidade da BNCC. Base estrutural para HU6 e HU8.
+Rastreabilidade: RN-001, RN-002, RN-003, RN-008, RN-010.
+
+HU13 – Cadastrar escola
+Título: Cadastrar escola
+Responsável: Grupo
+Descrição estendida: Como professor, quero cadastrar a escola onde leciono, para que ela sirva de base para o vínculo com minhas turmas e disciplinas dentro do sistema.
+Critérios de aceite:
+
+Dado que o professor está autenticado, quando cadastrar uma nova escola informando nome e endereço, então o sistema deve registrar as informações e disponibilizá-las para vínculo com turmas.
+Dado que o professor tente cadastrar uma escola com dados incompletos, então o sistema deve impedir o cadastro e informar os campos obrigatórios.
+Dado que a escola foi cadastrada, quando o professor for criar uma turma, então a escola deve aparecer como opção de vínculo.
+
+Dependências/notas técnicas: Base necessária para o cadastro de turmas. Associada à estrutura pedagógica do sistema.
+Rastreabilidade: RN-001, RN-010.
+
+HU14 – Gerenciar alunos da turma
+Título: Gerenciar alunos da turma
+Responsável: Grupo
+Descrição estendida: Como professor, quero adicionar, visualizar e remover alunos de uma turma, para manter a lista de estudantes atualizada e garantir que apenas os alunos corretos tenham acesso às atividades daquela turma.
+Critérios de aceite:
+
+Dado que o professor está autenticado e possui uma turma cadastrada, quando adicionar um aluno à turma, então o sistema deve vinculá-lo corretamente.
+Dado que um aluno foi adicionado à turma, quando o professor consultar a lista da turma, então o aluno deve aparecer na listagem.
+Dado que o professor deseje remover um aluno da turma, quando confirmar a remoção, então o sistema deve desvincular o aluno sem apagar seu histórico de respostas já registradas.
+
+Dependências/notas técnicas: Depende do cadastro de turma (HU1). A remoção do aluno não deve excluir dados históricos já registrados, preservando a rastreabilidade.
+Rastreabilidade: RN-001, RN-009, RN-010.
+
+HU15 – Editar e excluir atividades não aplicadas
+Título: Editar e excluir atividades não aplicadas
+Responsável: Grupo
+Descrição estendida: Como professor, quero editar ou excluir atividades que ainda não foram aplicadas a nenhuma turma, para corrigir erros ou reorganizar o planejamento pedagógico sem impactar dados já registrados.
+Critérios de aceite:
+
+Dado que o professor criou uma atividade que ainda não foi aplicada, quando editar o título, as questões ou o conteúdo vinculado, então o sistema deve salvar as alterações corretamente.
+Dado que o professor deseje excluir uma atividade não aplicada, quando confirmar a exclusão, então o sistema deve removê-la permanentemente.
+Dado que uma atividade já foi aplicada a pelo menos uma turma, quando o professor tentar editá-la ou excluí-la, então o sistema deve impedir a operação e informar o motivo.
+
+Dependências/notas técnicas: Depende de HU6 e HU12. Atividades já aplicadas são imutáveis para preservar a integridade dos dados de desempenho.
+Rastreabilidade: RN-003, RN-010.
+
+HU16 – Consultar histórico de atividades por turma
+Título: Consultar histórico de atividades por turma
+Responsável: Grupo
+Descrição estendida: Como professor, quero consultar o histórico de atividades já aplicadas a uma turma, para acompanhar o que já foi avaliado e planejar as próximas etapas pedagógicas.
+Critérios de aceite:
+
+Dado que o professor está autenticado, quando acessar o histórico de uma turma, então o sistema deve listar todas as atividades aplicadas com data de aplicação e prazo.
+Dado que o professor selecionar uma atividade do histórico, quando abrir os detalhes, então o sistema deve exibir o desempenho geral da turma naquela atividade.
+Dado que ainda não existam atividades aplicadas à turma, quando o professor consultar o histórico, então o sistema deve informar que não há registros disponíveis.
+
+Dependências/notas técnicas: Depende de HU6 e HU2. Os dados exibidos devem refletir sempre o estado mais recente.
+Rastreabilidade: RN-003, RN-004, RN-011.
+
+HU17 – Visualizar histórico de atividades respondidas
+Título: Visualizar histórico de atividades respondidas
+Responsável: Grupo
+Descrição estendida: Como aluno, quero visualizar o histórico das atividades que já respondi, para acompanhar minha evolução e rever meu desempenho em cada avaliação realizada.
+Critérios de aceite:
+
+Dado que o aluno está autenticado, quando acessar seu histórico, então o sistema deve listar todas as atividades respondidas com a nota obtida e a data de envio.
+Dado que o aluno selecionar uma atividade do histórico, quando abrir os detalhes, então o sistema deve exibir as questões, as alternativas escolhidas e as respostas corretas.
+Dado que o aluno ainda não respondeu nenhuma atividade, quando acessar o histórico, então o sistema deve informar que não há registros disponíveis.
+
+Dependências/notas técnicas: Depende de HU11. O aluno só pode visualizar suas próprias respostas, conforme RN-015.
+Rastreabilidade: RN-009, RN-014, RN-015.
+
+HU18 – Realizar atividade de reforço
+Título: Realizar atividade de reforço
+Responsável: Grupo
+Descrição estendida: Como aluno, quero realizar atividades de reforço relacionadas aos conteúdos em que tive dificuldade, para praticar e melhorar meu desempenho de forma direcionada.
+Critérios de aceite:
+
+Dado que o sistema identificou dificuldade do aluno em um conteúdo, quando uma atividade de reforço estiver disponível, então o aluno deve conseguir acessá-la e respondê-la.
+Dado que o aluno está respondendo uma atividade de reforço, quando finalizar e enviar, então o sistema deve registrar essa tentativa separadamente da avaliação original.
+Dado que o aluno realize múltiplas tentativas de reforço, quando os resultados forem processados, então cada tentativa deve ser registrada individualmente sem substituir as anteriores.
+
+Dependências/notas técnicas: Depende de HU11 e HU6. As respostas de reforço não substituem nem interferem nas notas das avaliações originais, conforme RN-014.
+Rastreabilidade: RN-005, RN-006, RN-014.
+
+HU19 – Realizar login no sistema
+Título: Realizar login no sistema
+Responsável: Grupo
+Descrição estendida: Como usuário do sistema, quero realizar login com meu e-mail e senha, para acessar as funcionalidades correspondentes ao meu perfil de forma segura.
+Critérios de aceite:
+
+Dado que o usuário informe e-mail e senha válidos, quando confirmar o login, então o sistema deve autenticá-lo e redirecioná-lo para a área correspondente ao seu perfil.
+Dado que o usuário informe credenciais inválidas, quando tentar fazer login, então o sistema deve negar o acesso e exibir uma mensagem de erro sem especificar qual campo está incorreto.
+Dado que o login seja bem-sucedido, quando o token JWT for gerado, então ele deve ter validade de 24 horas e ser renovado automaticamente enquanto o usuário estiver ativo.
+
+Dependências/notas técnicas: Autenticação via JWT com senha armazenada em bcrypt. Base para acesso a qualquer funcionalidade do sistema.
+Rastreabilidade: RN-009, RNF-003, RNF-004.
+
+HU20 – Recuperar senha
+Título: Recuperar senha
+Responsável: Grupo
+Descrição estendida: Como usuário do sistema, quero recuperar minha senha em caso de esquecimento, para recuperar o acesso à minha conta sem precisar de intervenção manual.
+Critérios de aceite:
+
+Dado que o usuário informe um e-mail cadastrado, quando solicitar a recuperação de senha, então o sistema deve enviar um link de redefinição para o e-mail informado.
+Dado que o usuário acesse o link de redefinição, quando informar uma nova senha válida e confirmá-la, então o sistema deve atualizar a senha e invalidar o link utilizado.
+Dado que o link de recuperação já tenha sido utilizado ou esteja expirado, quando o usuário tentar acessá-lo, então o sistema deve informar que o link não é mais válido.
+
+Dependências/notas técnicas: O link de recuperação deve ter validade de 1 hora. A nova senha passa pelo mesmo processo de hash bcrypt antes de ser salva.
+Rastreabilidade: RNF-003, RNF-004.
+
+HU21 – Utilizar assistente de IA para sugestão de questões
+Título: Utilizar assistente de IA para sugestão de questões
+Responsável: Grupo
+Descrição estendida: Como professor, quero receber sugestões de questões geradas por IA enquanto estou montando uma atividade, para agilizar a criação do banco de questões com base no conteúdo e na habilidade da BNCC selecionados.
+Critérios de aceite:
+
+Dado que o professor esteja criando ou editando uma questão com conteúdo e habilidade da BNCC selecionados, quando acionar o assistente de IA, então o sistema deve gerar sugestões de questões compatíveis com o contexto informado.
+Dado que a IA gerou uma sugestão de questão, quando o professor optar por utilizá-la, então ele deve conseguir editar o enunciado e as alternativas antes de salvar no banco de questões.
+Dado que uma questão foi gerada por IA e aprovada pelo professor, quando for salva, então o sistema deve identificá-la como gerada por IA para fins de rastreabilidade.
+Dado que o professor não aprove a sugestão gerada, quando descartá-la, então nenhum registro deve ser criado no banco de questões.
+
+Dependências/notas técnicas: Depende de HU12. Toda questão gerada por IA precisa de validação do professor antes de ser salva, conforme RN-008 e RN-013. A IA utiliza como contexto o conteúdo e a habilidade da BNCC selecionados.
+Rastreabilidade: RN-002, RN-008, RN-010, RN-013, RNF-007.
+
 Lista de regras de negócio:
 
 RN-001 – Cadastro obrigatório do contexto pedagógico
