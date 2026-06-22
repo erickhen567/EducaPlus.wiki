@@ -15,3 +15,7 @@
 - [Diagrama de Classes](https://github.com/erickhen567/EducaPlus/blob/main/docs/BancoDeDados/Diagrama%20de%20Classes%20%20Educa%2B.pdf)
 
 ---
+
+## Testes
+- [Documento de Testes](https://github.com/erickhen567/EducaPlus/blob/main/docs/Teste/Educa%2B%20Documento%20de%20Testes.pdf)
+- [Histórico de Erros(https://github.com/erickhen567/EducaPlus/blob/main/docs/Teste/Educa%2B%20Histórico%20de%20erros.pdf)
