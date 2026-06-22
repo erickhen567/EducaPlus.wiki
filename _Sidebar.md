@@ -18,4 +18,4 @@
 
 ## Testes
 - [Documento de Testes](https://github.com/erickhen567/EducaPlus/blob/main/docs/Teste/Educa%2B%20Documento%20de%20Testes.pdf)
-- [Histórico de Erros(https://github.com/erickhen567/EducaPlus/blob/main/docs/Teste/Educa%2B%20Histórico%20de%20erros.pdf)
+- [Histórico de Erros](https://github.com/erickhen567/EducaPlus/blob/main/docs/Teste/Educa%2B%20Histórico%20de%20erros.pdf)
